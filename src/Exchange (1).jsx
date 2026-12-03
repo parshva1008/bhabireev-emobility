@@ -45,39 +45,50 @@ async function compressImage(file, maxDim = 1600, quality = 0.82) {
 }
 
 const styles = `
-.ex-section{padding:72px 0}
-.ex-wrap{display:grid;grid-template-columns:1fr 1.25fr;gap:40px;align-items:start}
-.ex-intro h2{margin:8px 0 12px}
-.ex-models{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0;padding:0;list-style:none}
-.ex-models li{padding:6px 12px;border-radius:999px;border:1px solid var(--site-accent,#B38B55);font-size:.85rem;font-weight:600}
-.ex-card{background:var(--site-surface,#FFFEFC);border:1px solid rgba(23,26,36,.1);border-radius:20px;padding:24px}
-.ex-card h3{margin:0 0 4px}
-.ex-sub{margin:0 0 16px;color:#777;font-size:.9rem}
-.ex-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-.ex-grid label{display:flex;flex-direction:column;gap:6px;font-size:.88rem;font-weight:600;min-width:0}
-.ex-grid input,.ex-grid select,.ex-grid textarea{font:inherit;font-weight:400;padding:10px 12px;border:1px solid #d9d6cf;border-radius:10px;background:#fff;min-width:0}
-.ex-span{grid-column:1/-1}
-.ex-hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
-.ex-steps{display:grid;gap:10px;margin:6px 0 0}
-.ex-step{display:grid;grid-template-columns:72px 1fr auto;gap:12px;align-items:center;padding:10px;border:1px solid #e3dfd7;border-radius:14px;background:#fff}
-.ex-step.active{border-color:var(--site-accent,#B38B55);box-shadow:0 0 0 3px rgba(179,139,85,.18)}
-.ex-step.locked{opacity:.55}
-.ex-thumb{width:72px;height:72px;border-radius:10px;background:#f1eee8;display:grid;place-items:center;overflow:hidden;color:#999}
-.ex-thumb img{width:100%;height:100%;object-fit:cover}
-.ex-step b{display:block;font-size:.95rem}
-.ex-step small{display:block;color:#777;line-height:1.35;margin-top:2px}
-.ex-btn{display:inline-flex;align-items:center;gap:6px;border:0;border-radius:10px;padding:9px 14px;font:inherit;font-weight:700;font-size:.85rem;cursor:pointer;background:var(--site-accent,#B38B55);color:#fff;white-space:nowrap}
-.ex-btn.ghost{background:transparent;color:inherit;border:1px solid #cfcac0}
-.ex-btn:disabled{opacity:.5;cursor:not-allowed}
-.ex-progress{height:6px;background:#ece8e0;border-radius:99px;overflow:hidden;margin:4px 0 10px}
-.ex-progress span{display:block;height:100%;background:var(--site-accent,#B38B55);transition:width .3s}
-.ex-msg{padding:12px 14px;border-radius:12px;background:#f6efe3;margin-top:14px;font-size:.9rem}
-.ex-msg.err{background:#fde8e6;color:#8a1f17}
-.ex-note{font-size:.8rem;color:#777;margin:10px 0 0}
-.ex-submit{width:100%;justify-content:center;padding:13px;font-size:.95rem;margin-top:18px}
-.ex-success{text-align:center;padding:30px 10px}
-.ex-success svg{color:var(--site-accent,#B38B55)}
-@media(max-width:860px){.ex-wrap{grid-template-columns:1fr}.ex-grid{grid-template-columns:1fr}.ex-step{grid-template-columns:60px 1fr}.ex-step .ex-btn{grid-column:1/-1;justify-content:center}.ex-thumb{width:60px;height:60px}}
+.bx-section{padding:72px 0}
+.bx-wrap{display:grid;grid-template-columns:1fr 1.25fr;gap:40px;align-items:start}
+.bx-intro h2{margin:8px 0 12px}
+.bx-models{display:flex;flbx-wrap:wrap;gap:8px;margin:18px 0 0;padding:0;list-style:none}
+.bx-models li{padding:6px 12px;border-radius:999px;border:1px solid var(--site-accent,#B38B55);font-size:.85rem;font-weight:600}
+.bx-card{background:var(--site-surface,#FFFEFC);border:1px solid rgba(23,26,36,.1);border-radius:20px;padding:24px}
+.bx-card h3{margin:0 0 4px}
+.bx-sub{margin:0 0 16px;color:#777;font-size:.9rem}
+.bx-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.bx-grid label{display:flex;flbx-direction:column;gap:6px;font-size:.88rem;font-weight:600;min-width:0}
+.bx-grid input,.bx-grid select,.bx-grid textarea{font:inherit;font-weight:400;padding:10px 12px;border:1px solid #d9d6cf;border-radius:10px;background:#fff;min-width:0}
+.bx-span{grid-column:1/-1}
+.bx-hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.bx-steps{display:grid;gap:10px;margin:6px 0 0}
+.bx-step{display:grid;grid-template-columns:72px 1fr auto;gap:12px;align-items:center;padding:10px;border:1px solid #e3dfd7;border-radius:14px;background:#fff}
+.bx-step.active{border-color:var(--site-accent,#B38B55);box-shadow:0 0 0 3px rgba(179,139,85,.18)}
+.bx-step.locked{opacity:.55}
+.bx-thumb{width:72px;height:72px;border-radius:10px;background:#f1eee8;display:grid;place-items:center;overflow:hidden;color:#999}
+.bx-thumb img{width:100%;height:100%;object-fit:cover}
+.bx-step b{display:block;font-size:.95rem}
+.bx-step small{display:block;color:#777;line-height:1.35;margin-top:2px}
+.bx-btn{display:inline-flex;align-items:center;gap:6px;border:0;border-radius:10px;padding:9px 14px;font:inherit;font-weight:700;font-size:.85rem;cursor:pointer;background:var(--site-accent,#B38B55);color:#fff;white-space:nowrap}
+.bx-btn.ghost{background:transparent;color:inherit;border:1px solid #cfcac0}
+.bx-btn:disabled{opacity:.5;cursor:not-allowed}
+.bx-progress{height:6px;background:#ece8e0;border-radius:99px;overflow:hidden;margin:4px 0 10px}
+.bx-progress span{display:block;height:100%;background:var(--site-accent,#B38B55);transition:width .3s}
+.bx-msg{padding:12px 14px;border-radius:12px;background:#f6efe3;margin-top:14px;font-size:.9rem}
+.bx-msg.err{background:#fde8e6;color:#8a1f17}
+.bx-note{font-size:.8rem;color:#777;margin:10px 0 0}
+.bx-submit{width:100%;justify-content:center;padding:13px;font-size:.95rem;margin-top:18px}
+.bx-success{text-align:center;padding:30px 10px}
+.bx-success svg{color:var(--site-accent,#B38B55)}
+@media(max-width:860px){.bx-wrap{grid-template-columns:1fr}.bx-grid{grid-template-columns:1fr}.bx-step{grid-template-columns:60px 1fr}.bx-step .bx-btn{grid-column:1/-1;justify-content:center}.bx-thumb{width:60px;height:60px}}
+
+.bx-section{display:block!important;opacity:1!important;visibility:visible!important;transform:none!important;color:#20232D!important;padding:72px 20px!important;max-width:1180px;margin:0 auto;position:relative;z-index:1}
+.bx-section *{opacity:1!important;visibility:visible!important;transform:none!important}
+.bx-section h2{color:#20232D!important;font-size:2rem;line-height:1.2}
+.bx-section p,.bx-section label,.bx-section b,.bx-section small,.bx-section li,.bx-section h3{color:#20232D!important}
+.bx-sub,.bx-step small,.bx-note{color:#6b6b6b!important}
+.bx-card{background:#FFFEFC!important;display:block!important}
+.bx-wrap{display:grid!important}
+.bx-btn{color:#fff!important}
+.bx-btn.ghost{color:#20232D!important}
+.bx-msg.err{color:#8a1f17!important}
 `
 
 /* ------------------------------------------------------------------ */
@@ -160,38 +171,38 @@ export function ExchangeSection({ settings }) {
   }
 
   return (
-    <section className="ex-section container" id="exchange">
+    <section className="bx-section" id="exchange">
       <style>{styles}</style>
-      <div className="ex-wrap">
-        <div className="ex-intro">
+      <div className="bx-wrap">
+        <div className="bx-intro">
           <span className="eyebrow">Exchange / Sell your EV</span>
           <h2>Upgrade by exchanging your old scooter.</h2>
           <p>
             Share a few details and photos of your scooter and we’ll get back to you with an exchange or buy-back offer.
             Final value is confirmed after a physical inspection.
           </p>
-          <p className="ex-sub" style={{ marginTop: 18 }}>Exchange is available for:</p>
-          <ul className="ex-models">
+          <p className="bx-sub" style={{ marginTop: 18 }}>Exchange is available for:</p>
+          <ul className="bx-models">
             {EXCHANGE_MODELS.map(m => <li key={m}>{m}</li>)}
           </ul>
         </div>
 
-        <div className="ex-card">
+        <div className="bx-card">
           {done ? (
-            <div className="ex-success">
+            <div className="bx-success">
               <CheckCircle2 size={44} />
               <h3>Request received</h3>
               <p>Thank you! Our team will review your photos and contact you shortly.</p>
-              <button type="button" className="ex-btn ghost" onClick={() => setDone(false)}>Submit another</button>
+              <button type="button" className="bx-btn ghost" onClick={() => setDone(false)}>Submit another</button>
             </div>
           ) : (
             <form onSubmit={submit}>
               <h3>Exchange request</h3>
-              <p className="ex-sub">Fields marked * are required.</p>
-              {!isConfigured && <div className="ex-msg">Preview mode: connect Supabase to enable submissions.</div>}
+              <p className="bx-sub">Fields marked * are required.</p>
+              {!isConfigured && <div className="bx-msg">Preview mode: connect Supabase to enable submissions.</div>}
 
-              <div className="ex-grid">
-                <input name="website" className="ex-hp" tabIndex="-1" autoComplete="off" aria-hidden="true" />
+              <div className="bx-grid">
+                <input name="website" className="bx-hp" tabIndex="-1" autoComplete="off" aria-hidden="true" />
                 <label>Your name *<input required maxLength="100" value={form.name} onChange={e => set('name', e.target.value)} /></label>
                 <label>Mobile number *<input required type="tel" pattern="[0-9 +()-]{10,16}" maxLength="16" value={form.phone} onChange={e => set('phone', e.target.value)} /></label>
                 <label>Email (optional)<input type="email" maxLength="254" value={form.email} onChange={e => set('email', e.target.value)} /></label>
@@ -205,24 +216,24 @@ export function ExchangeSection({ settings }) {
                 <label>Kilometres driven<input type="number" min="0" max="500000" value={form.km} onChange={e => set('km', e.target.value)} /></label>
                 <label>Colour<input maxLength="60" value={form.colour} onChange={e => set('colour', e.target.value)} /></label>
                 <label>Expected price (₹)<input type="number" min="0" max="10000000" value={form.price} onChange={e => set('price', e.target.value)} /></label>
-                <label className="ex-span">Which vehicle do you want to exchange for? (optional)
+                <label className="bx-span">Which vehicle do you want to exchange for? (optional)
                   <input maxLength="120" placeholder="e.g. Ather Rizta Z" value={form.wanted} onChange={e => set('wanted', e.target.value)} />
                 </label>
-                <label className="ex-span">Condition / known issues
+                <label className="bx-span">Condition / known issues
                   <textarea rows="3" maxLength="2000" placeholder="Scratches, battery condition, service history, charger included…" value={form.notes} onChange={e => set('notes', e.target.value)} />
                 </label>
 
-                <div className="ex-span">
+                <div className="bx-span">
                   <b style={{ fontSize: '.95rem' }}>Vehicle photos — {doneCount} of {PHOTO_STEPS.length}</b>
-                  <div className="ex-progress"><span style={{ width: `${(doneCount / PHOTO_STEPS.length) * 100}%` }} /></div>
-                  <div className="ex-steps">
+                  <div className="bx-progress"><span style={{ width: `${(doneCount / PHOTO_STEPS.length) * 100}%` }} /></div>
+                  <div className="bx-steps">
                     {PHOTO_STEPS.map((step, i) => {
                       const photo = photos[step.key]
                       const locked = !photo && activeIndex !== i
                       const active = activeIndex === i
                       return (
-                        <div key={step.key} className={`ex-step ${active ? 'active' : ''} ${locked ? 'locked' : ''}`}>
-                          <div className="ex-thumb">
+                        <div key={step.key} className={`bx-step ${active ? 'active' : ''} ${locked ? 'locked' : ''}`}>
+                          <div className="bx-thumb">
                             {photo ? <img src={photo.url} alt={step.title} /> : locked ? <Lock size={20} /> : <Camera size={22} />}
                           </div>
                           <div>
@@ -239,11 +250,11 @@ export function ExchangeSection({ settings }) {
                               onChange={e => { onPick(step, e.target.files?.[0]); e.target.value = '' }}
                             />
                             {photo ? (
-                              <button type="button" className="ex-btn ghost" onClick={() => inputRefs.current[step.key]?.click()}>
+                              <button type="button" className="bx-btn ghost" onClick={() => inputRefs.current[step.key]?.click()}>
                                 <RefreshCw size={14} /> Retake
                               </button>
                             ) : (
-                              <button type="button" className="ex-btn" disabled={locked} onClick={() => inputRefs.current[step.key]?.click()}>
+                              <button type="button" className="bx-btn" disabled={locked} onClick={() => inputRefs.current[step.key]?.click()}>
                                 <Camera size={14} /> {locked ? 'Locked' : 'Take photo'}
                               </button>
                             )}
@@ -252,17 +263,17 @@ export function ExchangeSection({ settings }) {
                       )
                     })}
                   </div>
-                  <p className="ex-note">On a phone this opens the camera. On a computer you can choose a file. Photos are resized automatically.</p>
+                  <p className="bx-note">On a phone this opens the camera. On a computer you can choose a file. Photos are resized automatically.</p>
                 </div>
               </div>
 
-              {error && <div className="ex-msg err" role="alert">{error}</div>}
-              {msg && <div className="ex-msg">{msg}</div>}
+              {error && <div className="bx-msg err" role="alert">{error}</div>}
+              {msg && <div className="bx-msg">{msg}</div>}
 
-              <button className="ex-btn ex-submit" disabled={busy || !isConfigured || doneCount < PHOTO_STEPS.length}>
+              <button className="bx-btn bx-submit" disabled={busy || !isConfigured || doneCount < PHOTO_STEPS.length}>
                 {busy ? 'Uploading photos…' : 'Send exchange request'} <ArrowRight size={16} />
               </button>
-              <p className="ex-note">Please don’t upload documents with personal ID numbers. Offer is indicative until physical inspection.</p>
+              <p className="bx-note">Please don’t upload documents with personal ID numbers. Offer is indicative until physical inspection.</p>
             </form>
           )}
         </div>
@@ -317,7 +328,7 @@ export function ExchangeAdmin() {
 
   return (
     <>
-      <style>{styles + `.ex-admin-card{background:#fff;border:1px solid #e3dfd7;border-radius:16px;padding:16px;margin-bottom:14px}.ex-admin-head{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}.ex-admin-photos{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:10px;margin-top:12px}.ex-admin-photos figure{margin:0}.ex-admin-photos img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px;cursor:zoom-in;background:#f1eee8}.ex-admin-photos figcaption{font-size:.75rem;color:#777;text-align:center;margin-top:3px}.ex-lightbox{position:fixed;inset:0;background:rgba(0,0,0,.85);display:grid;place-items:center;z-index:999;cursor:zoom-out}.ex-lightbox img{max-width:94vw;max-height:92vh;border-radius:8px}`}</style>
+      <style>{styles + `.bx-admin-card{background:#fff;border:1px solid #e3dfd7;border-radius:16px;padding:16px;margin-bottom:14px}.bx-admin-head{display:flex;justify-content:space-between;gap:12px;flbx-wrap:wrap}.bx-admin-photos{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:10px;margin-top:12px}.bx-admin-photos figure{margin:0}.bx-admin-photos img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px;cursor:zoom-in;background:#f1eee8}.bx-admin-photos figcaption{font-size:.75rem;color:#777;text-align:center;margin-top:3px}.bx-lightbox{position:fixed;inset:0;background:rgba(0,0,0,.85);display:grid;place-items:center;z-index:999;cursor:zoom-out}.bx-lightbox img{max-width:94vw;max-height:92vh;border-radius:8px}`}</style>
       <div className="page-title-row">
         <div>
           <span className="eyebrow">EXCHANGE / SELL</span>
@@ -328,8 +339,8 @@ export function ExchangeAdmin() {
       </div>
       {error && <div className="inline-alert">{error}</div>}
       {loading ? <div className="loading-panel">Loading requests…</div> : !rows.length ? <div className="empty-small">No exchange requests yet.</div> : rows.map(r => (
-        <div className="ex-admin-card" key={r.id}>
-          <div className="ex-admin-head">
+        <div className="bx-admin-card" key={r.id}>
+          <div className="bx-admin-head">
             <div>
               <b>{r.customer_name}</b> · {r.vehicle_model}
               <div style={{ color: '#777', fontSize: '.85rem' }}>
@@ -348,7 +359,7 @@ export function ExchangeAdmin() {
               <div style={{ color: '#777', fontSize: '.8rem', marginTop: 4 }}>{new Date(r.created_at).toLocaleDateString('en-IN')}</div>
             </div>
           </div>
-          <div className="ex-admin-photos">
+          <div className="bx-admin-photos">
             {PHOTO_STEPS.map(s => {
               const u = urls[r.photo_paths?.[s.key]]
               return (
@@ -361,7 +372,7 @@ export function ExchangeAdmin() {
           </div>
         </div>
       ))}
-      {preview && <div className="ex-lightbox" onClick={() => setPreview(null)}><img src={preview} alt="Exchange vehicle" /></div>}
+      {preview && <div className="bx-lightbox" onClick={() => setPreview(null)}><img src={preview} alt="Exchange vehicle" /></div>}
     </>
   )
 }
