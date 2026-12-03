@@ -16,14 +16,15 @@ Install Node.js LTS and VS Code. You need a Supabase account and a hosting accou
 ## 2. Create your database and secure owner account
 1. Create a new Supabase project. Save the database password securely.
 2. In Supabase, open **SQL Editor**, paste and run `supabase/schema.sql`.
-3. In **Authentication settings**, disable public sign-ups. The website does not offer public owner registration.
-4. In **Authentication → Users**, create your owner account using your own email and a strong unique password. Enable MFA for the owner account if available.
-5. Copy the new owner's **User UID**. In SQL Editor run:
+3. In Supabase **SQL Editor**, run `add-exchange.sql` to enable the Sell / Exchange form, the six supported brands, customer photo storage, and owner-only request access. If the `exchange_requests` table already exists, this script migrates it and preserves existing requests.
+4. In **Authentication settings**, disable public sign-ups. The website does not offer public owner registration.
+5. In **Authentication → Users**, create your owner account using your own email and a strong unique password. Enable MFA for the owner account if available.
+6. Copy the new owner's **User UID**. In SQL Editor run:
    ```sql
    insert into public.admin_users (user_id) values ('PASTE-YOUR-OWNER-USER-UUID-HERE');
    ```
    Use the exact UUID from Authentication → Users. Do not use your email in place of the UUID.
-6. Verify the user is in `public.admin_users`. Only this allow-listed UID gets owner permissions.
+7. Verify the user is in `public.admin_users`. Only this allow-listed UID gets owner permissions.
 7. Keep `service_role`/secret keys private. They must never be placed in frontend `.env` or shipped to the browser.
 
 ## 3. Connect the frontend
