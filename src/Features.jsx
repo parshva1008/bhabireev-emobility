@@ -5,7 +5,32 @@ import { supabase, isConfigured } from './lib/supabase'
 const rupees = n => `₹${Math.round(n || 0).toLocaleString('en-IN')}`
 
 export const INSPECTION_ITEMS = ['Battery', 'Motor', 'Brakes', 'Tyres', 'Body', 'Charger']
-export const WARRANTY_LABELS = { none: 'No extra warranty', seller: 'Seller warranty', company: 'Company / battery warranty remaining' }
+export const INSPECTION_OPTIONS = {
+  Battery: ['Excellent', 'Good', 'Average', 'Weak', 'Replaced with new'],
+  Motor: ['Excellent', 'Good', 'Average', 'Needs repair', 'Repaired', 'Replaced with new'],
+  Brakes: ['Good', 'Average', 'Needs service', 'Recently serviced', 'Replaced with new'],
+  Tyres: ['New', 'Good', 'Average', 'Worn, needs replacement'],
+  Body: ['Scratchless', 'Minor scratches', 'Scratches', 'Dents', 'Damaged parts', 'Repainted'],
+  Charger: ['Original, working', 'Compatible, working', 'Not working', 'Not included'],
+}
+export const WARRANTY_YEARS = ['1 year', '2 years', '3 years', '4 years', '5 years'].map(x => `${x} remaining`)
+
+// A saved value that is not in the list (typed earlier) stays selectable, so editing never erases it.
+function Choice({ label, value, options, empty, onChange }) {
+  const list = value && !options.includes(value) ? [value, ...options] : options
+  return <label>{label}<select value={value || ''} onChange={e => onChange(e.target.value)}><option value="">{empty}</option>{list.map(x => <option key={x}>{x}</option>)}</select></label>
+}
+
+export function ConditionFields({ data, update }) {
+  const hasWarranty = (data.warranty_type || 'none') !== 'none'
+  return <>
+    <label>Warranty<select value={hasWarranty ? 'yes' : 'no'} onChange={e => { const yes = e.target.value === 'yes'; update('warranty_type', yes ? 'seller' : 'none'); if (!yes) update('warranty_details', '') }}><option value="no">No</option><option value="yes">Yes</option></select></label>
+    {hasWarranty && <Choice label="Warranty remaining" value={data.warranty_details} options={WARRANTY_YEARS} empty="Select years" onChange={v => update('warranty_details', v)} />}
+    {INSPECTION_ITEMS.map(item => <Choice key={item} label={`Inspection: ${item}`} value={data.inspection?.[item]} options={INSPECTION_OPTIONS[item]} empty="Not checked" onChange={v => update('inspection', { ...data.inspection, [item]: v })} />)}
+  </>
+}
+
+export const WARRANTY_LABELS = { none: 'No', seller: 'Yes', company: 'Yes' }
 export const DEFAULT_GUARANTEE = 'If your vehicle fails within 7 days of delivery, contact us and we will refund the amount you paid. This does not cover damage from accidents, water, misuse, or repairs or changes made by anyone else. Please return the vehicle with its charger, keys and documents.'
 export const DEFAULT_PRIVACY = 'We collect the name, mobile number, email and message you send in our enquiry form, only to reply to you about our vehicles. Enquiries are stored using Supabase. Messages typed into the AI chat are processed by an AI service (OpenAI), and translation is provided by Google. Test ride and sell requests are sent through WhatsApp. We do not sell your details. To see, correct or delete your details, call or email us.'
 export const DEFAULT_CALL_HOURS = ''
@@ -15,9 +40,13 @@ export function whatsappUrl(settings, message) {
   return `https://wa.me/${digits.length === 10 ? '91' + digits : digits}?text=${encodeURIComponent(message)}`
 }
 
-export function WarrantyInfo({ v }) {
+export function warrantyText(v) {
   const type = v.warranty_type || 'none'
-  return <p className="warranty-line"><b>{WARRANTY_LABELS[type]}</b>{type !== 'none' && v.warranty_details ? `: ${v.warranty_details}` : ''}</p>
+  return type !== 'none' && v.warranty_details ? `${WARRANTY_LABELS[type]}, ${v.warranty_details}` : WARRANTY_LABELS[type]
+}
+
+export function WarrantyInfo({ v }) {
+  return <p className="warranty-line"><b>Warranty:</b> {warrantyText(v)}</p>
 }
 
 export function InspectionReport({ v }) {
@@ -103,7 +132,7 @@ export function Calculators({ settings }) {
 
 export function Compare({ vehicles, onRemove }) {
   if (!vehicles.length) return null
-  const rows = [['Price', v => rupees(v.price)], ['Year', v => v.year], ['Km run', v => Number(v.odometer_km || 0).toLocaleString('en-IN')], ['Battery', v => v.battery_capacity || '-'], ['Claimed range', v => v.claimed_range_km ? `${v.claimed_range_km} km` : '-'], ['Condition', v => v.condition || '-'], ['Warranty', v => WARRANTY_LABELS[v.warranty_type || 'none']]]
+  const rows = [['Price', v => rupees(v.price)], ['Year', v => v.year], ['Km run', v => Number(v.odometer_km || 0).toLocaleString('en-IN')], ['Battery', v => v.battery_capacity || '-'], ['Claimed range', v => v.claimed_range_km ? `${v.claimed_range_km} km` : '-'], ['Condition', v => v.condition || '-'], ['Warranty', warrantyText]]
   return <div className="compare-box" id="compare"><h3>Compare ({vehicles.length} of 3)</h3><div className="table-scroll"><table className="data-table">
     <thead><tr><th /> {vehicles.map(v => <th key={v.id}>{v.brand} {v.model}<br /><button type="button" onClick={() => onRemove(v.id)}>Remove</button></th>)}</tr></thead>
     <tbody>{rows.map(([label, get]) => <tr key={label}><th>{label}</th>{vehicles.map(v => <td key={v.id}>{get(v)}</td>)}</tr>)}</tbody></table></div></div>
