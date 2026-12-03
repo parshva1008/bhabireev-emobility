@@ -6,6 +6,7 @@ import { Calculators, Compare, ExtraSettings, PrivacyPage, RequestForms, Reviews
 import { Link, NavLink, Route, Routes, useNavigate, useLocation } from 'react-router-dom'
 import { ArrowRight, BatteryCharging, Bike, CheckCircle2, ChevronDown, CircleHelp, ClipboardList, Gauge, Heart, LayoutDashboard, LogOut, Menu, MessageSquare, Phone, Send, Search, Settings, ShieldCheck, Sparkles, Upload, Users, X, Zap } from 'lucide-react'
 import { isConfigured, requireSupabase, supabase } from './lib/supabase'
+import { ExchangeSection, ExchangeAdmin } from './Exchange'
 const money = n => new Intl.NumberFormat('en-IN',{style:'currency',currency:'INR',maximumFractionDigits:0}).format(Number(n||0))
 const fallback = '/vehicle-placeholder.svg';
 const demoCards = [
@@ -42,7 +43,7 @@ function SiteHeader({settings}) {
  const [menu,setMenu]=useState(false)
  return <header className="site-header"><Link className="wordmark" to="/"><span className="brand-symbol"><Zap size={22}/></span><span>{(settings?.business_name||'Bhabireev').replace(/\s*e-?mobility\s*$/i,'')}<small>E-MOBILITY</small></span></Link>
  <button className="mobile-menu icon-button" onClick={()=>setMenu(!menu)} aria-label="Toggle navigation">{menu?<X/>:<Menu/>}</button>
- <nav className={menu?'site-nav open':'site-nav'}><a href="/#inventory" onClick={()=>setMenu(false)}>Explore EVs</a><a href="/#why" onClick={()=>setMenu(false)}>Why us</a><a href="/#test-ride" onClick={()=>setMenu(false)}>Test ride / Sell</a><a href="/#contact" onClick={()=>setMenu(false)}>Contact</a><LanguageButton/><Link className="button button-dark nav-cta" to="/owner/login">Owner login <ArrowRight size={15}/></Link></nav></header>
+ <nav className={menu?'site-nav open':'site-nav'}><a href="/#inventory" onClick={()=>setMenu(false)}>Explore EVs</a><a href="/#why" onClick={()=>setMenu(false)}>Why us</a><a href="/#test-ride" onClick={()=>setMenu(false)}><a href="/#exchange" onClick={()=>setMenu(false)}>Exchange</a><a href="/#contact" onClick={()=>setMenu(false)}>Contact</a><LanguageButton/><Link className="button button-dark nav-cta" to="/owner/login">Owner login <ArrowRight size={15}/></Link></nav></header>
 }
 function Footer({settings}) {const phone1=settings?.contact_phone||'9607799171';const phone2=settings?.whatsapp_number||'9607121117';const email=settings?.contact_email||'bhabireparshva5@gmail.com';return <footer className="footer"><div className="footer-main"><Link className="wordmark" to="/"><span className="brand-symbol"><Zap size={22}/></span><span>{(settings?.business_name||'Bhabireev').replace(/\s*e-?mobility\s*$/i,'')}<small>E-MOBILITY</small></span></Link><p>{settings?.tagline||'Premium pre-owned electric two-wheelers.'}{settings?.location?` · ${settings.location}`:''}</p><div className="footer-links"><a href="/#inventory">Browse vehicles</a><a href={`tel:${phone1}`}>{phone1}</a><a href={`tel:${phone2}`}>{phone2}</a><a href={`mailto:${email}`}>{email}</a><Link to="/privacy">Privacy notice</Link><Link to="/owner/login">Owner access</Link></div></div><div className="footer-bottom">© {new Date().getFullYear()} {settings?.business_name||'Bhabireev E-Mobility'}. Vehicle details must be confirmed before purchase.</div></footer>}
 
