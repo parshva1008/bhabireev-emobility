@@ -6,15 +6,15 @@ import { isConfigured, requireSupabase } from './lib/supabase'
 /* CONFIG – edit these two lists to change models or photo steps       */
 /* ------------------------------------------------------------------ */
 
-// Only these models are accepted for exchange
-export const EXCHANGE_MODELS = [
-  'Ather 450X',
-  'Ather 450S',
-  'Ather Rizta S',
-  'Ather Rizta Z',
-  'Ola S1 Pro Gen 2',
-  'Bajaj Chetak',
-  'TVS iQube',
+// Supported brands. Model is entered by the customer so every EV model
+// sold under these brands can be submitted, including newer variants.
+export const EXCHANGE_BRANDS = [
+  'Ather',
+  'Ola',
+  'Chetak',
+  'TVS',
+  'Bajaj',
+  'Hero',
 ]
 
 // Photos are taken in THIS order. Each step unlocks after the previous one.
@@ -48,14 +48,23 @@ const styles = `
 .bx-section{padding:72px 0}
 .bx-wrap{display:grid;grid-template-columns:1fr 1.25fr;gap:40px;align-items:start}
 .bx-intro h2{margin:8px 0 12px}
-.bx-models{display:flex;flbx-wrap:wrap;gap:8px;margin:18px 0 0;padding:0;list-style:none}
+.bx-models{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0;padding:0;list-style:none}
 .bx-models li{padding:6px 12px;border-radius:999px;border:1px solid var(--site-accent,#B38B55);font-size:.85rem;font-weight:600}
 .bx-card{background:var(--site-surface,#FFFEFC);border:1px solid rgba(23,26,36,.1);border-radius:20px;padding:24px}
 .bx-card h3{margin:0 0 4px}
 .bx-sub{margin:0 0 16px;color:#777;font-size:.9rem}
-.bx-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-.bx-grid label{display:flex;flbx-direction:column;gap:6px;font-size:.88rem;font-weight:600;min-width:0}
-.bx-grid input,.bx-grid select,.bx-grid textarea{font:inherit;font-weight:400;padding:10px 12px;border:1px solid #d9d6cf;border-radius:10px;background:#fff;min-width:0}
+.bx-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:18px;row-gap:18px;align-items:start;margin-top:18px}
+.bx-grid label{display:flex;flex-direction:column;align-items:stretch;gap:7px;font-size:.88rem;font-weight:600;line-height:1.4;min-width:0;margin:0}
+.bx-grid input,.bx-grid select,.bx-grid textarea{display:block;width:100%;box-sizing:border-box;font:inherit;font-weight:400;line-height:1.4;padding:12px 13px;border:1px solid #d9d6cf;border-radius:10px;background:#fff;min-width:0;margin:0;min-height:44px}
+.bx-grid textarea{min-height:96px;resize:vertical}
+.bx-grid input:focus,.bx-grid select:focus,.bx-grid textarea:focus{outline:2px solid rgba(179,139,85,.25);border-color:var(--site-accent,#B38B55)}
+.bx-card form{display:flex;flex-direction:column;gap:0}
+.bx-card form>h3{margin:0 0 6px;font-size:1.35rem;line-height:1.3}
+.bx-card form>.bx-sub{margin:0 0 4px}
+.bx-card .bx-span{grid-column:1/-1}
+.bx-card .bx-grid>.bx-span{width:100%}
+.bx-card .bx-grid>.bx-span> b{display:block;margin-bottom:8px}
+.bx-card .bx-progress{margin:8px 0 12px}
 .bx-span{grid-column:1/-1}
 .bx-hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
 .bx-steps{display:grid;gap:10px;margin:6px 0 0}
@@ -77,7 +86,7 @@ const styles = `
 .bx-submit{width:100%;justify-content:center;padding:13px;font-size:.95rem;margin-top:18px}
 .bx-success{text-align:center;padding:30px 10px}
 .bx-success svg{color:var(--site-accent,#B38B55)}
-@media(max-width:860px){.bx-wrap{grid-template-columns:1fr}.bx-grid{grid-template-columns:1fr}.bx-step{grid-template-columns:60px 1fr}.bx-step .bx-btn{grid-column:1/-1;justify-content:center}.bx-thumb{width:60px;height:60px}}
+@media(max-width:860px){.bx-wrap{grid-template-columns:1fr;gap:24px}.bx-grid{grid-template-columns:1fr;row-gap:16px}.bx-step{grid-template-columns:60px 1fr}.bx-step .bx-btn{grid-column:1/-1;justify-content:center}.bx-thumb{width:60px;height:60px}}
 
 .bx-section{display:block!important;opacity:1!important;visibility:visible!important;transform:none!important;color:#20232D!important;padding:72px 20px!important;max-width:1180px;margin:0 auto;position:relative;z-index:1}
 .bx-section *{opacity:1!important;visibility:visible!important;transform:none!important}
@@ -85,7 +94,11 @@ const styles = `
 .bx-section p,.bx-section label,.bx-section b,.bx-section small,.bx-section li,.bx-section h3{color:#20232D!important}
 .bx-sub,.bx-step small,.bx-note{color:#6b6b6b!important}
 .bx-card{background:#FFFEFC!important;display:block!important}
-.bx-wrap{display:grid!important}
+.bx-wrap{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:28px!important;align-items:start!important}
+.bx-intro{width:100%;max-width:900px;margin:0 auto;text-align:center}
+.bx-intro h2,.bx-intro p{text-align:center}
+.bx-intro .bx-models{justify-content:center}
+.bx-card{width:100%;max-width:900px;box-sizing:border-box;margin:0 auto}
 .bx-btn{color:#fff!important}
 .bx-btn.ghost{color:#20232D!important}
 .bx-msg.err{color:#8a1f17!important}
@@ -95,7 +108,7 @@ const styles = `
 /* PUBLIC SECTION                                                      */
 /* ------------------------------------------------------------------ */
 export function ExchangeSection({ settings }) {
-  const empty = { name: '', phone: '', email: '', model: '', year: '', km: '', colour: '', price: '', wanted: '', notes: '' }
+  const empty = { type: 'exchange', name: '', phone: '', email: '', brand: '', model: '', year: '', km: '', colour: '', price: '', wanted: '', notes: '' }
   const [form, setForm] = useState(empty)
   const [photos, setPhotos] = useState({}) // key -> {blob, url}
   const [busy, setBusy] = useState(false)
@@ -129,7 +142,8 @@ export function ExchangeSection({ settings }) {
     if (e.currentTarget.elements.website?.value) return // honeypot
     setError('')
     setMsg('')
-    if (!form.model) return setError('Please select your vehicle model.')
+    if (!EXCHANGE_BRANDS.includes(form.brand)) return setError('Please select one of the supported EV brands.')
+    if (!form.model.trim()) return setError('Please enter your vehicle model.')
     if (doneCount < PHOTO_STEPS.length) return setError('Please add all photos in sequence before submitting.')
 
     setBusy(true)
@@ -146,15 +160,17 @@ export function ExchangeSection({ settings }) {
         photo_paths[step.key] = path
       }
       const { error: insErr } = await db.from('exchange_requests').insert({
+        request_type: form.type,
+        vehicle_brand: form.brand,
         customer_name: form.name.trim(),
         phone: form.phone.trim(),
         email: form.email.trim() || null,
-        vehicle_model: form.model,
+        vehicle_model: form.model.trim(),
         manufacture_year: form.year ? Number(form.year) : null,
         odometer_km: form.km ? Number(form.km) : null,
         colour: form.colour.trim() || null,
         expected_price: form.price ? Number(form.price) : null,
-        wanted_vehicle: form.wanted.trim() || null,
+        wanted_vehicle: form.type === 'exchange' ? (form.wanted.trim() || null) : null,
         notes: form.notes.trim() || null,
         photo_paths,
       })
@@ -175,15 +191,16 @@ export function ExchangeSection({ settings }) {
       <style>{styles}</style>
       <div className="bx-wrap">
         <div className="bx-intro">
-          <span className="eyebrow">Exchange / Sell your EV</span>
-          <h2>Upgrade by exchanging your old scooter.</h2>
+          <span className="eyebrow">Sell / Exchange your EV</span>
+          <h2>Get value for your electric vehicle.</h2>
           <p>
-            Share a few details and photos of your scooter and we’ll get back to you with an exchange or buy-back offer.
+            Sell your current electric two-wheeler or exchange it for another EV.
+            Share the details and photos; our team will contact you with an indicative offer.
             Final value is confirmed after a physical inspection.
           </p>
-          <p className="bx-sub" style={{ marginTop: 18 }}>Exchange is available for:</p>
+          <p className="bx-sub" style={{ marginTop: 18 }}>We currently accept these brands:</p>
           <ul className="bx-models">
-            {EXCHANGE_MODELS.map(m => <li key={m}>{m}</li>)}
+            {EXCHANGE_BRANDS.map(brand => <li key={brand}>{brand}</li>)}
           </ul>
         </div>
 
@@ -197,28 +214,37 @@ export function ExchangeSection({ settings }) {
             </div>
           ) : (
             <form onSubmit={submit}>
-              <h3>Exchange request</h3>
+              <h3>{form.type === 'exchange' ? 'Exchange your EV' : 'Sell your EV'}</h3>
               <p className="bx-sub">Fields marked * are required.</p>
               {!isConfigured && <div className="bx-msg">Preview mode: connect Supabase to enable submissions.</div>}
 
               <div className="bx-grid">
                 <input name="website" className="bx-hp" tabIndex="-1" autoComplete="off" aria-hidden="true" />
+                <label className="bx-span">Request type *
+                  <select required value={form.type} onChange={e => set('type', e.target.value)}>
+                    <option value="exchange">Exchange my EV</option>
+                    <option value="sell">Sell my EV</option>
+                  </select>
+                </label>
                 <label>Your name *<input required maxLength="100" value={form.name} onChange={e => set('name', e.target.value)} /></label>
                 <label>Mobile number *<input required type="tel" pattern="[0-9 +()-]{10,16}" maxLength="16" value={form.phone} onChange={e => set('phone', e.target.value)} /></label>
                 <label>Email (optional)<input type="email" maxLength="254" value={form.email} onChange={e => set('email', e.target.value)} /></label>
-                <label>Your vehicle *
-                  <select required value={form.model} onChange={e => set('model', e.target.value)}>
-                    <option value="">Select model</option>
-                    {EXCHANGE_MODELS.map(m => <option key={m} value={m}>{m}</option>)}
+                <label>EV brand *
+                  <select required value={form.brand} onChange={e => set('brand', e.target.value)}>
+                    <option value="">Select brand</option>
+                    {EXCHANGE_BRANDS.map(brand => <option key={brand} value={brand}>{brand}</option>)}
                   </select>
+                </label>
+                <label>Vehicle model *
+                  <input required maxLength="100" placeholder="Enter any model / variant" value={form.model} onChange={e => set('model', e.target.value)} />
                 </label>
                 <label>Year of purchase<input type="number" min="2018" max={new Date().getFullYear()} value={form.year} onChange={e => set('year', e.target.value)} /></label>
                 <label>Kilometres driven<input type="number" min="0" max="500000" value={form.km} onChange={e => set('km', e.target.value)} /></label>
                 <label>Colour<input maxLength="60" value={form.colour} onChange={e => set('colour', e.target.value)} /></label>
                 <label>Expected price (₹)<input type="number" min="0" max="10000000" value={form.price} onChange={e => set('price', e.target.value)} /></label>
-                <label className="bx-span">Which vehicle do you want to exchange for? (optional)
-                  <input maxLength="120" placeholder="e.g. Ather Rizta Z" value={form.wanted} onChange={e => set('wanted', e.target.value)} />
-                </label>
+                {form.type === 'exchange' && <label className="bx-span">Which vehicle would you like in exchange? (optional)
+                  <input maxLength="120" placeholder="Enter preferred vehicle" value={form.wanted} onChange={e => set('wanted', e.target.value)} />
+                </label>}
                 <label className="bx-span">Condition / known issues
                   <textarea rows="3" maxLength="2000" placeholder="Scratches, battery condition, service history, charger included…" value={form.notes} onChange={e => set('notes', e.target.value)} />
                 </label>
@@ -271,7 +297,7 @@ export function ExchangeSection({ settings }) {
               {msg && <div className="bx-msg">{msg}</div>}
 
               <button className="bx-btn bx-submit" disabled={busy || !isConfigured || doneCount < PHOTO_STEPS.length}>
-                {busy ? 'Uploading photos…' : 'Send exchange request'} <ArrowRight size={16} />
+                {busy ? 'Uploading photos…' : `Send ${form.type} request`} <ArrowRight size={16} />
               </button>
               <p className="bx-note">Please don’t upload documents with personal ID numbers. Offer is indicative until physical inspection.</p>
             </form>
@@ -323,7 +349,7 @@ export function ExchangeAdmin() {
   const wa = r => {
     const d = String(r.phone || '').replace(/\D/g, '')
     const n = d.length === 10 ? '91' + d : d
-    return `https://wa.me/${n}?text=${encodeURIComponent(`Hello ${r.customer_name}, thank you for your exchange request for ${r.vehicle_model} at Bhabireev E-Mobility.`)}`
+    return `https://wa.me/${n}?text=${encodeURIComponent(`Hello ${r.customer_name}, thank you for your ${r.request_type || 'exchange'} request for ${r.vehicle_brand ? `${r.vehicle_brand} ` : ''}${r.vehicle_model} at Bhabireev E-Mobility.`)}`
   }
 
   return (
@@ -332,8 +358,8 @@ export function ExchangeAdmin() {
       <div className="page-title-row">
         <div>
           <span className="eyebrow">EXCHANGE / SELL</span>
-          <h1>Exchange requests</h1>
-          <p>Customer exchange requests with their photos.</p>
+          <h1>Sell & exchange requests</h1>
+          <p>Customer sell and exchange requests with their vehicle photos.</p>
         </div>
         <span className="count-chip">{rows.length} total</span>
       </div>
@@ -342,14 +368,17 @@ export function ExchangeAdmin() {
         <div className="bx-admin-card" key={r.id}>
           <div className="bx-admin-head">
             <div>
-              <b>{r.customer_name}</b> · {r.vehicle_model}
+              <b>{r.customer_name}</b> · {r.vehicle_brand ? `${r.vehicle_brand} ` : ''}{r.vehicle_model}
+              <div style={{ display: 'flex', gap: 8, alignItems: 'center', flexWrap: 'wrap', margin: '5px 0' }}>
+                <span style={{ display: 'inline-block', padding: '3px 9px', borderRadius: 99, background: r.request_type === 'sell' ? '#eee8df' : '#e9edf2', color: '#252B3A', fontSize: '.72rem', fontWeight: 800, textTransform: 'uppercase' }}>{r.request_type || 'exchange'}</span>
+              </div>
               <div style={{ color: '#777', fontSize: '.85rem' }}>
                 {[r.manufacture_year, r.odometer_km != null && `${Number(r.odometer_km).toLocaleString('en-IN')} km`, r.colour, r.expected_price && `Expects ₹${Number(r.expected_price).toLocaleString('en-IN')}`].filter(Boolean).join(' · ')}
               </div>
               <div style={{ fontSize: '.85rem', marginTop: 4 }}>
                 <a href={`tel:${r.phone}`}>{r.phone}</a> · <a href={wa(r)} target="_blank" rel="noopener noreferrer">WhatsApp</a>{r.email ? ` · ${r.email}` : ''}
               </div>
-              {r.wanted_vehicle && <div style={{ fontSize: '.85rem' }}>Wants: {r.wanted_vehicle}</div>}
+              {r.request_type !== 'sell' && r.wanted_vehicle && <div style={{ fontSize: '.85rem' }}>Wants: {r.wanted_vehicle}</div>}
               {r.notes && <div style={{ fontSize: '.85rem', marginTop: 4 }}>{r.notes}</div>}
             </div>
             <div style={{ textAlign: 'right' }}>
