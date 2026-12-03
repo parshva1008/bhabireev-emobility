@@ -96,10 +96,6 @@ export function RequestForms({ settings, vehicleName = '' }) {
     <WhatsAppForm settings={settings} title="Book a test ride" intro="Pick a date and time. We will confirm on WhatsApp." heading="Test ride request" fields={[
       { name: 'name', label: 'Your name', required: true }, { name: 'vehicle', label: 'Vehicle', defaultValue: vehicleName },
       { name: 'date', label: 'Preferred date', type: 'date', min: today, required: true }, { name: 'time', label: 'Preferred time', type: 'time', required: true }]} />
-    {!vehicleName && <WhatsAppForm settings={settings} title="Sell or exchange your scooter" intro="Send the details, then attach photos in WhatsApp." heading="Sell / exchange request" fields={[
-      { name: 'name', label: 'Your name', required: true }, { name: 'model', label: 'Brand and model', required: true },
-      { name: 'year', label: 'Year', type: 'number', min: 2000, max: 2100 }, { name: 'km', label: 'Kilometres run', type: 'number', min: 0 },
-      { name: 'want', label: 'Sell or exchange?' }]} />}
   </div></section>
 }
 

@@ -383,3 +383,13 @@ select.language-button{padding:9px 12px;border-radius:8px;border:1px solid var(-
 .vehicle-card .vehicle-title h3{font-size:18px}
 @media(max-width:1000px) and (min-width:701px){.site-header .wordmark{font-size:14px}.site-nav{gap:6px}.site-nav .button,.site-nav select{padding-inline:8px}}
 .photo-grid img{max-height:460px;object-fit:contain;background:#E9E1D4}
+
+/* ===== Sell / exchange ===== */
+.sell-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(220px,100%),1fr));gap:14px;margin-top:8px}
+.photo-slot{display:flex;flex-direction:column;gap:6px;border:1px dashed var(--line);border-radius:10px;padding:10px;min-width:0}
+.photo-slot input{max-width:100%;border:0;padding:0}
+.photo-slot img{width:100%;height:150px;object-fit:contain;background:#f1eee8;border-radius:8px}
+.tool-form select{padding:10px;border:1px solid var(--line);border-radius:8px}
+.tool-form .consent{flex-direction:row;align-items:center;gap:8px}
+.tool-form .consent input{width:18px;height:18px}
+.sell-request{margin-bottom:16px}
