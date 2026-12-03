@@ -6,16 +6,80 @@ import { isConfigured, requireSupabase } from './lib/supabase'
 /* CONFIG – edit these two lists to change models or photo steps       */
 /* ------------------------------------------------------------------ */
 
-// Supported brands. Model is entered by the customer so every EV model
-// sold under these brands can be submitted, including newer variants.
-export const EXCHANGE_BRANDS = [
-  'Ather',
-  'Ola',
-  'Chetak',
-  'TVS',
-  'Bajaj',
-  'Hero',
-]
+// Supported brands and model-specific battery/colour choices.
+// Lists reflect official India model pages/specifications available in Dec 2026.
+// Availability and names vary by model year; every list includes an Other option.
+export const EXCHANGE_CATALOG = {
+  Ather: {
+    '450S': { batteries: ['2.9 kWh', '3.7 kWh'], colours: ['Cosmic Black', 'Hyper Sand', 'Stealth Blue', 'True Red', 'Still White'] },
+    '450X': { batteries: ['2.9 kWh', '3.7 kWh'], colours: ['Hyper Sand', 'Stealth Blue', 'True Red', 'Cosmic Black', 'Space Grey', 'Still White', 'Lunar Grey'] },
+    '450 Apex': { batteries: ['3.7 kWh'], colours: ['Indium Blue', 'True Red', 'Other / not listed'] },
+    'Rizta S': { batteries: ['2.9 kWh', '3.7 kWh'], colours: ['Terracotta Red', 'Deccan Grey', 'Siachen White', 'Pangong Blue'] },
+    'Rizta Z': { batteries: ['2.9 kWh', '3.7 kWh'], colours: ['Terracotta Red', 'Deccan Grey', 'Siachen White', 'Pangong Blue', 'Alphonso Yellow', 'Cardamom Green'] },
+    '450 (older generation)': { batteries: ['1.3 kWh', '2.4 kWh', '2.9 kWh', 'Not sure'], colours: ['White', 'Grey', 'Green', 'Other / not listed'] },
+    '450 Plus (older generation)': { batteries: ['2.9 kWh', 'Not sure'], colours: ['White', 'Grey', 'Green', 'Other / not listed'] },
+    'Other / older Ather model': { batteries: ['Not sure'], colours: ['Other / not listed'] },
+  },
+  Ola: {
+    'S1 Pro+': { batteries: ['4 kWh', '5.2 kWh'], colours: ['Passion Red', 'Jet Black', 'Porcelain White', 'Midnight Blue', 'Stellar Blue', 'Coral Glam', 'Industrial Silver', 'Other / not listed'] },
+    'S1 Pro': { batteries: ['3 kWh', '4 kWh'], colours: ['Jet Black', 'Porcelain White', 'Stellar Blue', 'Midnight Blue', 'Coral Glam', 'Industrial Silver', 'Other / not listed'] },
+    'S1 X+': { batteries: ['4 kWh', '5.2 kWh'], colours: ['Jet Black', 'Porcelain White', 'Stellar Blue', 'Midnight Blue', 'Coral Glam', 'Industrial Silver', 'Other / not listed'] },
+    'S1 X': { batteries: ['2 kWh', '3 kWh', '4 kWh'], colours: ['Jet Black', 'Porcelain White', 'Stellar Blue', 'Midnight Blue', 'Coral Glam', 'Industrial Silver', 'Other / not listed'] },
+    'S1 Air': { batteries: ['3 kWh', '4 kWh'], colours: ['Coral Glam', 'Jet Black', 'Porcelain White', 'Stellar Blue', 'Midnight Blue', 'Other / not listed'] },
+    'S1 Pro (Gen 2 / older)': { batteries: ['3 kWh', '4 kWh'], colours: ['Jet Black', 'Porcelain White', 'Stellar Blue', 'Midnight Blue', 'Coral Glam', 'Other / not listed'] },
+    'S1 X (Gen 2 / older)': { batteries: ['2 kWh', '3 kWh', '4 kWh'], colours: ['Jet Black', 'Porcelain White', 'Stellar Blue', 'Midnight Blue', 'Other / not listed'] },
+    'S1 (older generation)': { batteries: ['2.98 kWh', 'Not sure'], colours: ['White', 'Black', 'Red', 'Blue', 'Other / not listed'] },
+    'Other / older Ola model': { batteries: ['Not sure'], colours: ['Other / not listed'] },
+  },
+  Chetak: {
+    'Chetak 3501': { batteries: ['3.5 kWh'], colours: ['Pista Green', 'Hazelnut', 'Indigo Metallic', 'Brooklyn Black', 'Matte Scarlett Red'] },
+    'Chetak 3502': { batteries: ['3.5 kWh'], colours: ['Indigo Metallic', 'Brooklyn Black', 'Matte Charcoal Grey', 'Cyber White'] },
+    'Chetak 3503': { batteries: ['3.5 kWh'], colours: ['Brooklyn Black', 'Matt Grey', 'Indigo Blue', 'Cyber White'] },
+    'Chetak 3001': { batteries: ['3.0 kWh'], colours: ['Brooklyn Black', 'Racing Red', 'Azure Blue', 'Lime Yellow', 'Cyber White'] },
+    'Chetak 2501': { batteries: ['2.5 kWh'], colours: ['Brooklyn Black', 'Racing Red', 'Azure Blue', 'Lime Yellow', 'Cyber White'] },
+    'Chetak 2903': { batteries: ['2.9 kWh', 'Not sure'], colours: ['Brooklyn Black', 'Indigo Blue', 'Other / not listed'] },
+    'Chetak Urbane (older)': { batteries: ['2.9 kWh', '3.0 kWh', 'Not sure'], colours: ['Coarse Grey', 'Cyber White', 'Brooklyn Black', 'Indigo Metallic', 'Other / not listed'] },
+    'Chetak Premium (older)': { batteries: ['3.0 kWh', '3.2 kWh', 'Not sure'], colours: ['Hazelnut', 'Indigo Metallic', 'Brooklyn Black', 'Matte Caribbean Blue', 'Matte Coarse Grey', 'Satin Black', 'Other / not listed'] },
+    'Other / older Chetak model': { batteries: ['Not sure'], colours: ['Other / not listed'] },
+  },
+  TVS: {
+    'iQube 2.2 kWh': { batteries: ['2.2 kWh'], colours: ['Pearl White', 'Walnut Brown', 'Other / not listed'] },
+    'iQube 2.3 kWh': { batteries: ['2.3 kWh'], colours: ['Pearl White', 'Walnut Brown', 'Titanium Grey', 'Other / not listed'] },
+    'iQube 3.1 kWh': { batteries: ['3.1 kWh'], colours: ['Pearl White', 'Shining Red', 'Titanium Grey Glossy', 'Other / not listed'] },
+    'iQube 3.4 kWh': { batteries: ['3.4 kWh'], colours: ['Mercury Grey Glossy', 'Mint Blue', 'Copper Bronze Glossy', 'Other / not listed'] },
+    'iQube 3.5 kWh': { batteries: ['3.5 kWh'], colours: ['Walnut Brown', 'Titanium Grey', 'Pearl White', 'Starlight Blue-Beige', 'Copper Bronze-Beige', 'Other / not listed'] },
+    'iQube S': { batteries: ['3.4 kWh', '4.7 kWh'], colours: ['Copper Bronze Matte', 'Coral Sand Glossy', 'Titanium Grey Matte', 'Starlight Blue Glossy', 'Other / not listed'] },
+    'iQube ST': { batteries: ['3.4 kWh', '5.1 kWh', '5.3 kWh'], colours: ['Copper Bronze Matte', 'Coral Sand Grey', 'Titanium Grey Matte', 'Starlight Blue Glossy', 'Other / not listed'] },
+    'iQube MillionR Edition': { batteries: ['3.5 kWh'], colours: ['Aurora Green', 'Other / not listed'] },
+    'TVS X': { batteries: ['4.44 kWh'], colours: ['Titanium Grey', 'Other / not listed'] },
+    'Other / older TVS model': { batteries: ['Not sure'], colours: ['Other / not listed'] },
+  },
+  Bajaj: {
+    'Chetak 3501 (Bajaj)': { batteries: ['3.5 kWh'], colours: ['Pista Green', 'Hazelnut', 'Indigo Metallic', 'Brooklyn Black', 'Matte Scarlett Red'] },
+    'Chetak 3502 (Bajaj)': { batteries: ['3.5 kWh'], colours: ['Indigo Metallic', 'Brooklyn Black', 'Matte Charcoal Grey', 'Cyber White'] },
+    'Chetak 3503 (Bajaj)': { batteries: ['3.5 kWh'], colours: ['Brooklyn Black', 'Matt Grey', 'Indigo Blue', 'Cyber White'] },
+    'Chetak 3001 (Bajaj)': { batteries: ['3.0 kWh'], colours: ['Brooklyn Black', 'Racing Red', 'Azure Blue', 'Lime Yellow', 'Cyber White'] },
+    'Chetak 2501 (Bajaj)': { batteries: ['2.5 kWh'], colours: ['Brooklyn Black', 'Racing Red', 'Azure Blue', 'Lime Yellow', 'Cyber White'] },
+    'Other / older Bajaj EV': { batteries: ['Not sure'], colours: ['Other / not listed'] },
+  },
+  Hero: {
+    'VIDA VX2 Go': { batteries: ['2.2 kWh', '3.1 kWh', '3.4 kWh'], colours: ['Matte Giallo Lime', 'Nexus Blue', 'Matt Inspired White', 'Pearl Red', 'Pearl Black', 'Metallic Matt Gun Metal Grey', 'Other / not listed'] },
+    'VIDA VX2 Plus': { batteries: ['3.4 kWh', '4.4 kWh'], colours: ['Matte Giallo Lime', 'Nexus Blue', 'Matt Inspired White', 'Pearl Red', 'Pearl Black', 'Autumn Orange', 'Metallic Matt Gun Metal Grey', 'Other / not listed'] },
+    'VIDA V2 Lite': { batteries: ['2.2 kWh', 'Not sure'], colours: ['Matte Abrax Orange', 'Matte White', 'Matte Cyan', 'Matte Nexus Blue', 'Glossy Sports Red', 'Glossy Black', 'Other / not listed'] },
+    'VIDA V2 Plus': { batteries: ['3.44 kWh', 'Not sure'], colours: ['Matte Abrax Orange', 'Matte White', 'Matte Cyan', 'Glossy Sports Red', 'Glossy Black', 'Other / not listed'] },
+    'VIDA V2 Pro': { batteries: ['3.94 kWh', 'Not sure'], colours: ['Matte Abrax Orange', 'Matte White', 'Matte Cyan', 'Matte Nexus Blue', 'Glossy Sports Red', 'Glossy Black', 'Other / not listed'] },
+    'VIDA V1 Lite (older)': { batteries: ['2.2 kWh', 'Not sure'], colours: ['Matte White', 'Matte Cyan', 'Matte Nexus Blue', 'Glossy Sports Red', 'Glossy Black', 'Other / not listed'] },
+    'VIDA V1 Plus (older)': { batteries: ['3.44 kWh', 'Not sure'], colours: ['Matte Abrax Orange', 'Matte White', 'Matte Cyan', 'Glossy Sports Red', 'Glossy Black', 'Other / not listed'] },
+    'VIDA V1 Pro (older)': { batteries: ['3.94 kWh', 'Not sure'], colours: ['Matte Abrax Orange', 'Matte White', 'Matte Cyan', 'Matte Nexus Blue', 'Glossy Sports Red', 'Glossy Black', 'Other / not listed'] },
+    'Hero Electric Optima': { batteries: ['Not sure'], colours: ['White', 'Grey', 'Red', 'Blue', 'Other / not listed'] },
+    'Hero Electric NYX': { batteries: ['Not sure'], colours: ['White', 'Grey', 'Red', 'Other / not listed'] },
+    'Hero Electric Photon': { batteries: ['Not sure'], colours: ['White', 'Grey', 'Black', 'Other / not listed'] },
+    'Other / older Hero model': { batteries: ['Not sure'], colours: ['Other / not listed'] },
+  },
+}
+
+export const EXCHANGE_BRANDS = Object.keys(EXCHANGE_CATALOG)
+const OTHER = 'Other / not listed'
 
 // Photos are taken in THIS order. Each step unlocks after the previous one.
 export const PHOTO_STEPS = [
@@ -108,7 +172,7 @@ const styles = `
 /* PUBLIC SECTION                                                      */
 /* ------------------------------------------------------------------ */
 export function ExchangeSection({ settings }) {
-  const empty = { type: 'exchange', name: '', phone: '', email: '', brand: '', model: '', year: '', km: '', colour: '', price: '', wanted: '', notes: '' }
+  const empty = { type: 'exchange', name: '', phone: '', email: '', brand: '', model: '', customModel: '', battery: '', customBattery: '', colour: '', customColour: '', year: '', km: '', price: '', wanted: '', notes: '' }
   const [form, setForm] = useState(empty)
   const [photos, setPhotos] = useState({}) // key -> {blob, url}
   const [busy, setBusy] = useState(false)
@@ -118,6 +182,13 @@ export function ExchangeSection({ settings }) {
   const inputRefs = useRef({})
 
   const set = (k, v) => setForm(f => ({ ...f, [k]: v }))
+  const modelOptions = form.brand ? Object.keys(EXCHANGE_CATALOG[form.brand] || {}) : []
+  const selectedModel = EXCHANGE_CATALOG[form.brand]?.[form.model] || null
+  const batteryOptions = [...new Set([...(selectedModel?.batteries || []), 'Not sure', OTHER])]
+  const colourOptions = [...new Set([...(selectedModel?.colours || []), OTHER])]
+  const modelForSave = form.model === OTHER ? form.customModel.trim() : form.model
+  const batteryForSave = form.battery === OTHER ? (form.customBattery.trim() ? ` (${form.customBattery.trim()})` : '') : form.battery === 'Not sure' ? ' (Battery capacity not sure)' : form.battery ? ` (${form.battery})` : ''
+  const colourForSave = form.colour === OTHER ? form.customColour.trim() : form.colour
   const doneCount = PHOTO_STEPS.filter(s => photos[s.key]).length
   const activeIndex = PHOTO_STEPS.findIndex(s => !photos[s.key]) // -1 when all done
 
@@ -143,7 +214,9 @@ export function ExchangeSection({ settings }) {
     setError('')
     setMsg('')
     if (!EXCHANGE_BRANDS.includes(form.brand)) return setError('Please select one of the supported EV brands.')
-    if (!form.model.trim()) return setError('Please enter your vehicle model.')
+    if (!modelForSave) return setError('Please select or enter your vehicle model.')
+    if (!form.battery) return setError('Please select the battery pack, or choose Not sure.')
+    if (!colourForSave) return setError('Please select or enter the vehicle colour.')
     if (doneCount < PHOTO_STEPS.length) return setError('Please add all photos in sequence before submitting.')
 
     setBusy(true)
@@ -165,10 +238,10 @@ export function ExchangeSection({ settings }) {
         customer_name: form.name.trim(),
         phone: form.phone.trim(),
         email: form.email.trim() || null,
-        vehicle_model: form.model.trim(),
+        vehicle_model: `${modelForSave}${batteryForSave}`.slice(0, 100),
         manufacture_year: form.year ? Number(form.year) : null,
         odometer_km: form.km ? Number(form.km) : null,
-        colour: form.colour.trim() || null,
+        colour: colourForSave.trim() || null,
         expected_price: form.price ? Number(form.price) : null,
         wanted_vehicle: form.type === 'exchange' ? (form.wanted.trim() || null) : null,
         notes: form.notes.trim() || null,
@@ -230,17 +303,35 @@ export function ExchangeSection({ settings }) {
                 <label>Mobile number *<input required type="tel" pattern="[0-9 +()-]{10,16}" maxLength="16" value={form.phone} onChange={e => set('phone', e.target.value)} /></label>
                 <label>Email (optional)<input type="email" maxLength="254" value={form.email} onChange={e => set('email', e.target.value)} /></label>
                 <label>EV brand *
-                  <select required value={form.brand} onChange={e => set('brand', e.target.value)}>
+                  <select required value={form.brand} onChange={e => setForm(f => ({ ...f, brand: e.target.value, model: '', customModel: '', battery: '', customBattery: '', colour: '', customColour: '' }))}>
                     <option value="">Select brand</option>
                     {EXCHANGE_BRANDS.map(brand => <option key={brand} value={brand}>{brand}</option>)}
                   </select>
                 </label>
                 <label>Vehicle model *
-                  <input required maxLength="100" placeholder="Enter any model / variant" value={form.model} onChange={e => set('model', e.target.value)} />
+                  <select required value={form.model} disabled={!form.brand} onChange={e => setForm(f => ({ ...f, model: e.target.value, customModel: '', battery: '', customBattery: '', colour: '', customColour: '' }))}>
+                    <option value="">{form.brand ? 'Select model' : 'Select brand first'}</option>
+                    {modelOptions.map(model => <option key={model} value={model}>{model}</option>)}
+                    <option value={OTHER}>Other / not listed</option>
+                  </select>
                 </label>
+                {form.model === OTHER && <label>Enter your model *<input required maxLength="75" placeholder="Enter model name" value={form.customModel} onChange={e => set('customModel', e.target.value)} /></label>}
+                <label>Battery pack *
+                  <select required value={form.battery} disabled={!form.model} onChange={e => set('battery', e.target.value)}>
+                    <option value="">{form.model ? 'Select battery capacity' : 'Select model first'}</option>
+                    {batteryOptions.map(option => <option key={option} value={option}>{option}</option>)}
+                  </select>
+                </label>
+                {form.battery === OTHER && <label>Enter battery capacity *<input required maxLength="30" placeholder="e.g. 3.2 kWh" value={form.customBattery} onChange={e => set('customBattery', e.target.value)} /></label>}
+                <label>Vehicle colour *
+                  <select required value={form.colour} disabled={!form.model} onChange={e => setForm(f => ({ ...f, colour: e.target.value, customColour: '' }))}>
+                    <option value="">{form.model ? 'Select colour' : 'Select model first'}</option>
+                    {colourOptions.map(option => <option key={option} value={option}>{option}</option>)}
+                  </select>
+                </label>
+                {form.colour === OTHER && <label>Enter vehicle colour *<input required maxLength="60" placeholder="Enter colour name" value={form.customColour} onChange={e => set('customColour', e.target.value)} /></label>}
                 <label>Year of purchase<input type="number" min="2018" max={new Date().getFullYear()} value={form.year} onChange={e => set('year', e.target.value)} /></label>
                 <label>Kilometres driven<input type="number" min="0" max="500000" value={form.km} onChange={e => set('km', e.target.value)} /></label>
-                <label>Colour<input maxLength="60" value={form.colour} onChange={e => set('colour', e.target.value)} /></label>
                 <label>Expected price (₹)<input type="number" min="0" max="10000000" value={form.price} onChange={e => set('price', e.target.value)} /></label>
                 {form.type === 'exchange' && <label className="bx-span">Which vehicle would you like in exchange? (optional)
                   <input maxLength="120" placeholder="Enter preferred vehicle" value={form.wanted} onChange={e => set('wanted', e.target.value)} />
