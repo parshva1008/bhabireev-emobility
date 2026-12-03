@@ -10,10 +10,11 @@ export const INSPECTION_OPTIONS = {
   Motor: ['Excellent', 'Good', 'Average', 'Needs repair', 'Repaired', 'Replaced with new'],
   Brakes: ['Good', 'Average', 'Needs service', 'Recently serviced', 'Replaced with new'],
   Tyres: ['New', 'Good', 'Average', 'Worn, needs replacement'],
-  Body: ['Scratchless', 'Minor scratches', 'Scratches', 'Dents', 'Damaged parts', 'Repainted'],
+  Body: ['Excellent', 'Minor scratches', 'Visible scratches or dents', 'Damaged parts', 'Repainted'],
   Charger: ['Original, working', 'Compatible, working', 'Not working', 'Not included'],
 }
-export const WARRANTY_YEARS = ['1 year', '2 years', '3 years', '4 years', '5 years'].map(x => `${x} remaining`)
+export const WARRANTY_PARTS = ['Battery', 'Motor', 'Controller', 'Charger', 'Battery and motor', 'Battery, motor, controller and charger']
+export const WARRANTY_PERIODS = ['1 month', '3 months', '6 months', '1 year', '2 years', '3 years']
 
 // A saved value that is not in the list (typed earlier) stays selectable, so editing never erases it.
 function Choice({ label, value, options, empty, onChange }) {
@@ -22,15 +23,22 @@ function Choice({ label, value, options, empty, onChange }) {
 }
 
 export function ConditionFields({ data, update }) {
-  const hasWarranty = (data.warranty_type || 'none') !== 'none'
+  const details = data.warranty_details || ''
+  const [part = '', period = ''] = details.split(' · ')
+  const setWarranty = (p, t) => update('warranty_details', [p, t].filter(Boolean).join(' · '))
+  const partValue = WARRANTY_PERIODS.includes(part) ? '' : part
+  const periodValue = WARRANTY_PERIODS.includes(part) ? part : period
   return <>
-    <label>Warranty<select value={hasWarranty ? 'yes' : 'no'} onChange={e => { const yes = e.target.value === 'yes'; update('warranty_type', yes ? 'seller' : 'none'); if (!yes) update('warranty_details', '') }}><option value="no">No</option><option value="yes">Yes</option></select></label>
-    {hasWarranty && <Choice label="Warranty remaining" value={data.warranty_details} options={WARRANTY_YEARS} empty="Select years" onChange={v => update('warranty_details', v)} />}
+    <label>Warranty<select value={data.warranty_type || 'none'} onChange={e => { update('warranty_type', e.target.value); if (e.target.value === 'none') update('warranty_details', '') }}>{Object.entries(WARRANTY_LABELS).map(([k, text]) => <option key={k} value={k}>{text}</option>)}</select></label>
+    {(data.warranty_type || 'none') !== 'none' && <>
+      <Choice label="Warranty covers" value={partValue} options={WARRANTY_PARTS} empty="Select parts" onChange={p => setWarranty(p, periodValue)} />
+      <Choice label="Warranty period left" value={periodValue} options={WARRANTY_PERIODS} empty="Select period" onChange={t => setWarranty(partValue, t)} />
+    </>}
     {INSPECTION_ITEMS.map(item => <Choice key={item} label={`Inspection: ${item}`} value={data.inspection?.[item]} options={INSPECTION_OPTIONS[item]} empty="Not checked" onChange={v => update('inspection', { ...data.inspection, [item]: v })} />)}
   </>
 }
 
-export const WARRANTY_LABELS = { none: 'No', seller: 'Yes', company: 'Yes' }
+export const WARRANTY_LABELS = { none: 'No extra warranty', seller: 'Seller warranty', company: 'Company / battery warranty remaining' }
 export const DEFAULT_GUARANTEE = 'If your vehicle fails within 7 days of delivery, contact us and we will refund the amount you paid. This does not cover damage from accidents, water, misuse, or repairs or changes made by anyone else. Please return the vehicle with its charger, keys and documents.'
 export const DEFAULT_PRIVACY = 'We collect the name, mobile number, email and message you send in our enquiry form, only to reply to you about our vehicles. Enquiries are stored using Supabase. Messages typed into the AI chat are processed by an AI service (OpenAI), and translation is provided by Google. Test ride and sell requests are sent through WhatsApp. We do not sell your details. To see, correct or delete your details, call or email us.'
 export const DEFAULT_CALL_HOURS = ''
@@ -40,13 +48,9 @@ export function whatsappUrl(settings, message) {
   return `https://wa.me/${digits.length === 10 ? '91' + digits : digits}?text=${encodeURIComponent(message)}`
 }
 
-export function warrantyText(v) {
-  const type = v.warranty_type || 'none'
-  return type !== 'none' && v.warranty_details ? `${WARRANTY_LABELS[type]}, ${v.warranty_details}` : WARRANTY_LABELS[type]
-}
-
 export function WarrantyInfo({ v }) {
-  return <p className="warranty-line"><b>Warranty:</b> {warrantyText(v)}</p>
+  const type = v.warranty_type || 'none'
+  return <p className="warranty-line"><b>{WARRANTY_LABELS[type]}</b>{type !== 'none' && v.warranty_details ? `: ${v.warranty_details}` : ''}</p>
 }
 
 export function InspectionReport({ v }) {
@@ -132,7 +136,7 @@ export function Calculators({ settings }) {
 
 export function Compare({ vehicles, onRemove }) {
   if (!vehicles.length) return null
-  const rows = [['Price', v => rupees(v.price)], ['Year', v => v.year], ['Km run', v => Number(v.odometer_km || 0).toLocaleString('en-IN')], ['Battery', v => v.battery_capacity || '-'], ['Claimed range', v => v.claimed_range_km ? `${v.claimed_range_km} km` : '-'], ['Condition', v => v.condition || '-'], ['Warranty', warrantyText]]
+  const rows = [['Price', v => rupees(v.price)], ['Year', v => v.year], ['Km run', v => Number(v.odometer_km || 0).toLocaleString('en-IN')], ['Battery', v => v.battery_capacity || '-'], ['Claimed range', v => v.claimed_range_km ? `${v.claimed_range_km} km` : '-'], ['Condition', v => v.condition || '-'], ['Warranty', v => WARRANTY_LABELS[v.warranty_type || 'none']]]
   return <div className="compare-box" id="compare"><h3>Compare ({vehicles.length} of 3)</h3><div className="table-scroll"><table className="data-table">
     <thead><tr><th /> {vehicles.map(v => <th key={v.id}>{v.brand} {v.model}<br /><button type="button" onClick={() => onRemove(v.id)}>Remove</button></th>)}</tr></thead>
     <tbody>{rows.map(([label, get]) => <tr key={label}><th>{label}</th>{vehicles.map(v => <td key={v.id}>{get(v)}</td>)}</tr>)}</tbody></table></div></div>
