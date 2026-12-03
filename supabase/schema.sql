@@ -152,3 +152,27 @@ for delete to authenticated using (bucket_id = 'vehicle-photos' and public.is_si
 -- IMPORTANT: Do NOT insert an admin user using an email alone.
 -- After creating your owner user in Supabase Authentication, copy that user's UUID.
 -- Then run: insert into public.admin_users (user_id) values ('YOUR_AUTH_USER_UUID');
+
+-- Columns used by the owner "Website settings" form. Safe to run again on an existing database.
+alter table public.site_settings
+  add column if not exists background_colour text,
+  add column if not exists surface_colour text,
+  add column if not exists dark_colour text,
+  add column if not exists text_colour text,
+  add column if not exists contact_eyebrow text,
+  add column if not exists contact_title text,
+  add column if not exists contact_description text,
+  add column if not exists contact_cta_text text,
+  add column if not exists contact_phone_label text,
+  add column if not exists contact_whatsapp_label text,
+  add column if not exists contact_email_label text,
+  add column if not exists enquiry_eyebrow text,
+  add column if not exists enquiry_title text,
+  add column if not exists enquiry_name_label text,
+  add column if not exists enquiry_phone_label text,
+  add column if not exists enquiry_email_label text,
+  add column if not exists enquiry_colour_label text,
+  add column if not exists enquiry_message_label text,
+  add column if not exists enquiry_message_placeholder text,
+  add column if not exists enquiry_submit_text text,
+  add column if not exists enquiry_success_message text;

@@ -329,3 +329,23 @@ body {
 .site-nav .button {
   white-space: nowrap;
 }
+/* ===== Readability fixes: dark header and footer ===== */
+.site-header .wordmark,.footer .wordmark{color:#fff}
+.site-header .wordmark small,.footer .wordmark small{color:#D9BD87}
+.site-header .brand-symbol,.footer .brand-symbol{color:#171A24}
+.site-header .site-nav a:not(.button){color:#E8E5DF}
+.site-header .site-nav a:not(.button):hover{color:#D9BD87}
+.site-header .mobile-menu{color:#171A24}
+.footer{padding-inline:max(32px,calc((100vw - 1200px)/2))!important}
+.footer p,.footer .footer-links a,.footer .footer-bottom{color:#CFCBC4}
+.footer .footer-bottom{padding-inline:0;margin-inline:0}
+.hero-copy p,.section-heading p,.why-intro,.benefit-grid article p{font-size:15px;color:#555766}
+.vehicle-title p,.vehicle-specs span,.hero-proof span{font-size:13px;color:#555766}
+
+/* ===== Saved filter and WhatsApp button ===== */
+.saved-filter{display:flex;align-items:center;justify-content:center;gap:6px;background:none;border:1px solid var(--line);border-radius:10px;padding:10px 12px;cursor:pointer;white-space:nowrap}
+.saved-filter[aria-pressed="true"]{background:var(--site-dark,#171A24);color:#fff}
+.whatsapp-float{position:fixed;left:20px;bottom:20px;z-index:40;display:flex;align-items:center;gap:8px;padding:13px 18px;border-radius:50px;background:#25D366;color:#0B2E17;font-weight:700;box-shadow:0 6px 20px #0003}
+@media(max-width:600px){.whatsapp-float{padding:13px}.whatsapp-float span{display:none}.footer{padding-inline:20px!important}}
+.site-header .site-nav.open{background:var(--site-dark,#171A24)}
+.site-header .site-nav.open .button-dark{border:1px solid #ffffff55}
